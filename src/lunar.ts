@@ -217,13 +217,19 @@ const ZODIAC = ["Chuột", "Trâu", "Hổ", "Mèo", "Rồng", "Rắn", "Ngựa",
 
 const mod = (n: number, m: number) => ((n % m) + m) % m;
 
+function assertYear(year: number): void {
+  if (!Number.isInteger(year)) throw new RangeError("vietkit: year must be an integer");
+}
+
 /** Can Chi name of a lunar year: canChiYear(2026) -> "Bính Ngọ". */
 export function canChiYear(lunarYear: number): string {
+  assertYear(lunarYear);
   return `${CAN[mod(lunarYear + 6, 10)]!} ${CHI[mod(lunarYear + 8, 12)]!}`;
 }
 
 /** Zodiac animal of a lunar year (Vietnamese zodiac, with Mèo/Cat): zodiacAnimal(2023) -> "Mèo". */
 export function zodiacAnimal(lunarYear: number): string {
+  assertYear(lunarYear);
   return ZODIAC[mod(lunarYear + 8, 12)]!;
 }
 
