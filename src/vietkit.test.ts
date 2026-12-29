@@ -130,6 +130,13 @@ describe("money", () => {
   });
 });
 
+describe("lunar year names", () => {
+  it("rejects a year that is not an integer", () => {
+    expect(() => canChiYear(2026.5)).toThrow(RangeError);
+    expect(() => zodiacAnimal(NaN)).toThrow(RangeError);
+  });
+});
+
 describe("phone", () => {
   it("normalises common formats", () => {
     for (const s of ["0912345678", "+84 912 345 678", "84912345678", "0084912345678", "0912.345.678", "(091) 234-5678"]) {
