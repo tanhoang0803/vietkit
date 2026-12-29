@@ -138,6 +138,10 @@ describe("money", () => {
     expect(parseVND("1.250.000 ₫")).toBe(1250000);
     expect(parseVND("-5.000đ")).toBe(-5000);
     expect(parseVND("miễn phí")).toBeNull();
+    expect(parseVND("₫ -5.000")).toBe(-5000);
+    expect(parseVND("\u22125.000 ₫")).toBe(-5000);
+    expect(parseVND("(5.000 ₫)")).toBe(-5000);
+    expect(parseVND("Giá - 5.000 ₫")).toBe(5000);
     expect(parseVND("1.250.000,50 ₫")).toBe(1250000);
     expect(parseVND("1,250,000.5")).toBe(1250000);
   });
