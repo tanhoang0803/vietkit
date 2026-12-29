@@ -33,10 +33,8 @@ for (const [carrier, prefixes] of Object.entries(CARRIER_PREFIXES) as [Carrier, 
  * Returns null if it is not a 10-digit Vietnamese mobile number with a known prefix.
  */
 export function normalizePhone(input: string): string | null {
-  let s = input.trim().replace(/[\s.\-()]/g, "");
-  if (s.startsWith("+84")) s = "0" + s.slice(3);
-  else if (s.startsWith("0084")) s = "0" + s.slice(4);
-  else if (s.startsWith("84") && s.length === 11) s = "0" + s.slice(2);
+  // Drop the country code, plus the redundant trunk 0 in "+84 (0)912 345 678".
+  const s = input.trim().replace(/[\s.\-()]/g, "").replace(/^(?:\+84|0084|84(?=0?\d{9}$))0?/, "0");
   if (!/^0\d{9}$/.test(s)) return null;
   return PREFIX_TO_CARRIER.has(s.slice(0, 3)) ? s : null;
 }
