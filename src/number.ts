@@ -147,11 +147,14 @@ export function formatVND(value: number | bigint | string, options: FormatVNDOpt
 
 /**
  * Parse a Vietnamese-formatted amount: "1.250.000 ₫" -> 1250000, "1,5 triệu" is NOT supported.
+ * Decimals are dropped, since đồng has no subunit: "1.250.000,50 ₫" -> 1250000.
  * Returns null when the input has no digits.
  */
 export function parseVND(input: string): number | null {
   const negative = /^\s*-/.test(input);
-  const digits = input.replace(/[^\d]/g, "");
+  // One or two digits after the last separator are decimals; three are a thousands group.
+  const whole = input.trim().replace(/[^\d]+$/, "").replace(/[.,]\d{1,2}$/, "");
+  const digits = whole.replace(/[^\d]/g, "");
   if (!digits) return null;
   const n = Number(digits);
   return negative ? -n : n;
