@@ -137,6 +137,11 @@ describe("phone", () => {
     }
   });
 
+  it("drops the trunk 0 written after the country code", () => {
+    expect(normalizePhone("+84 (0)912 345 678")).toBe("0912345678");
+    expect(normalizePhone("0841234567")).toBe("0841234567");
+  });
+
   it("rejects invalid numbers", () => {
     for (const s of ["012345678", "09123456789", "0112345678", "abc", "", "+1 912 345 678"]) {
       expect(isValidPhone(s)).toBe(false);
