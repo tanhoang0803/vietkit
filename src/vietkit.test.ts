@@ -142,6 +142,12 @@ describe("phone", () => {
     expect(normalizePhone("0841234567")).toBe("0841234567");
   });
 
+  it("accepts pasted separators and invisible marks", () => {
+    for (const s of ["0912/345/678", "0912\u2013345\u2013678", "\u202a+84 912 345 678\u202c"]) {
+      expect(normalizePhone(s)).toBe("0912345678");
+    }
+  });
+
   it("rejects invalid numbers", () => {
     for (const s of ["012345678", "09123456789", "0112345678", "abc", "", "+1 912 345 678"]) {
       expect(isValidPhone(s)).toBe(false);
