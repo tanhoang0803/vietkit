@@ -34,7 +34,8 @@ for (const [carrier, prefixes] of Object.entries(CARRIER_PREFIXES) as [Carrier, 
  */
 export function normalizePhone(input: string): string | null {
   // Drop the country code, plus the redundant trunk 0 in "+84 (0)912 345 678".
-  const s = input.trim().replace(/[\s.\-()]/g, "").replace(/^(?:\+84|0084|84(?=0?\d{9}$))0?/, "0");
+  // Separators include slashes, Unicode dashes and the invisible marks contact apps add when copying.
+  const s = input.replace(/[\s.\-()/\u2010-\u2015\u200b-\u200f\u202a-\u202e\u2060-\u2069]/g, "").replace(/^(?:\+84|0084|84(?=0?\d{9}$))0?/, "0");
   if (!/^0\d{9}$/.test(s)) return null;
   return PREFIX_TO_CARRIER.has(s.slice(0, 3)) ? s : null;
 }
