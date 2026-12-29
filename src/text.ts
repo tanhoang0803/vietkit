@@ -6,8 +6,9 @@ export function removeDiacritics(input: string): string {
   return input
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
-    .replace(/đ/g, "d")
-    .replace(/Đ/g, "D");
+    // U+00F0/U+00D0 (eth) look like đ/Đ and often replace them in legacy text.
+    .replace(/[đ\u00f0]/g, "d")
+    .replace(/[Đ\u00d0]/g, "D");
 }
 
 export interface SlugifyOptions {

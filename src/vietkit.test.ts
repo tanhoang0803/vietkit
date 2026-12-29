@@ -32,6 +32,11 @@ describe("text", () => {
     expect(removeDiacritics("ăâêôơư ĂÂÊÔƠƯ")).toBe("aaeoou AAEOOU");
   });
 
+  it("treats the look-alike eth as đ", () => {
+    expect(removeDiacritics("\u00d0à Nẵng, \u00f0ường")).toBe("Da Nang, duong");
+    expect(slugify("\u00d0à Nẵng")).toBe("da-nang");
+  });
+
   it("slugifies", () => {
     expect(slugify("Phở bò Hà Nội!")).toBe("pho-bo-ha-noi");
     expect(slugify("  Bánh mì -- Sài Gòn  ")).toBe("banh-mi-sai-gon");
