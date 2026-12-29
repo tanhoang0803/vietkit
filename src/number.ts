@@ -21,11 +21,12 @@ function toBigInt(value: number | bigint | string): bigint {
     }
     return BigInt(value);
   }
-  const cleaned = value.trim().replace(/[.,_\s]/g, "");
-  if (!/^-?\d+$/.test(cleaned)) {
+  const text = value.trim();
+  // Separators must split groups of three, so "1234.50" is rejected instead of read as 123450.
+  if (!/^-?(?:\d+|\d{1,3}(?:[.,_\s]\d{3})+)$/.test(text)) {
     throw new RangeError(`vietkit: "${value}" is not an integer`);
   }
-  return BigInt(cleaned);
+  return BigInt(text.replace(/[.,_\s]/g, ""));
 }
 
 /** Read a 0..999 group. `full` forces "không trăm" / "linh" padding for non-leading groups. */

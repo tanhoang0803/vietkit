@@ -119,6 +119,12 @@ describe("money", () => {
     expect(moneyToWords(99, { capitalize: false, currency: "đô la" })).toBe("chín mươi chín đô la");
   });
 
+  it("rejects decimal strings", () => {
+    expect(() => moneyToWords("1234.50")).toThrow(RangeError);
+    expect(() => formatVND("1,5")).toThrow(RangeError);
+    expect(moneyToWords("1.250.000")).toBe(moneyToWords(1250000));
+  });
+
   it("formats and parses VND", () => {
     expect(formatVND(1250000)).toBe("1.250.000 ₫");
     expect(formatVND(999)).toBe("999 ₫");
