@@ -152,7 +152,8 @@ export function formatVND(value: number | bigint | string, options: FormatVNDOpt
  * Returns null when the input has no digits.
  */
 export function parseVND(input: string): number | null {
-  const negative = /^\s*-/.test(input);
+  // A minus (ASCII or U+2212) at the start or right before the first digit, or accounting brackets: "(5.000 ₫)".
+  const negative = /^\s*[-\u2212]|^[^\d]*[-\u2212]\d/.test(input) || /^\s*\([^()]*\)\s*$/.test(input);
   // One or two digits after the last separator are decimals; three are a thousands group.
   const whole = input.trim().replace(/[^\d]+$/, "").replace(/[.,]\d{1,2}$/, "");
   const digits = whole.replace(/[^\d]/g, "");
